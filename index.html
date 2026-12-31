@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Year of Little Moments ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #080b20;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.3);}
+}
+
+section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 70px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hero {
+    background:
+    radial-gradient(ellipse at 50% 70%, #39276c55, transparent 60%);
+}
+
+.tag {
+    color: #c5aaff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 10vw, 65px);
+    line-height: 1.12;
+    background: linear-gradient(120deg,#fff,#c8a9ff,#8ddcff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #b7b9d1;
+    max-width: 330px;
+    line-height: 1.8;
+    margin: 22px auto 30px;
+}
+
+.btn {
+    border: 1px solid #aa91ff88;
+    background: linear-gradient(120deg,#7252c9,#a36cda);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    box-shadow: 0 0 30px #9a6bff33;
+    transition: .3s;
+}
+
+.btn:active {
+    transform: scale(.95);
+}
+
+.glass {
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    backdrop-filter: blur(15px);
+    border-radius: 22px;
+    padding: 28px 22px;
+    max-width: 390px;
+    width: 100%;
+    box-shadow: 0 15px 50px #0004;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #c5c6da;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.envelope {
+    font-size: 85px;
+    margin: 25px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.hidden {
+    display: none;
+}
+
+.memory {
+    margin-top: 20px;
+    padding: 18px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff15;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.memory span {
+    color: #c5aaff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.memory p {
+    margin-top: 8px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.quiz-options button {
+    background: #ffffff0c;
+    border: 1px solid #ffffff25;
+    color: white;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.quiz-options button:active {
+    background: #7954b9;
+}
+
+#wish {
+    font-size: 19px;
+    color: #e4d4ff;
+    margin: 25px 0;
+    min-height: 70px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777b9c;
+    font-size: 12px;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- WELCOME -->
+<section class="hero">
+
+    <div class="tag">A LITTLE SOMETHING FOR YOU</div>
+
+    <h1>A Year of<br>Little Moments ✨</h1>
+
+    <p class="subtitle">
+        Some unexpected meetings become
+        unexpectedly wonderful memories.
+        Here's a little surprise for you.
+    </p>
+
+    <button class="btn" onclick="scrollToSection('letter')">
+        Open Your Surprise ✨
+    </button>
+
+    <p style="margin-top:60px;font-size:12px;">
+        Scroll to explore ↓
+    </p>
+
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+
+    <div class="glass">
+
+        <div class="emoji">💌</div>
+
+        <h2>A little letter</h2>
+
+        <p>
+            Before the year begins, there's
+            something I'd like you to know.
+        </p>
+
+        <div class="envelope" onclick="openLetter()">
+            ✉️
+        </div>
+
+        <p style="font-size:12px;">
+            Tap the envelope to open
+        </p>
+
+        <div id="letterText" class="hidden">
+
+            <p style="margin-top:25px;">
+                Funny how a random meeting in a
+                virtual world can turn into a
+                friendship in the real one.
+                <br><br>
+                One game, a few conversations,
+                countless random moments and
+                memories I wouldn't have expected.
+                <br><br>
+                I'm genuinely glad our paths crossed.
+                And I hope we make many more
+                beautiful memories in the coming year.
+                <br><br>
+                No big speeches. Just a little
+                reminder that your friendship is
+                appreciated. ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OUR BEGINNING -->
+<section>
+
+    <div class="tag">CHAPTER ONE</div>
+
+    <h2>Where it all began 🎮</h2>
+
+    <p style="max-width:330px;">
+        Every good story starts somewhere.
+        Ours just happened to start in a
+        virtual world.
+    </p>
+
+    <div class="glass" style="margin-top:30px;">
+
+        <div class="memory">
+            <span>01 — THE MEETING</span>
+            <p>Two strangers crossing paths in Avakin Life.</p>
+        </div>
+
+        <div class="memory">
+            <span>02 — THE CONVERSATIONS</span>
+            <p>Random talks, gaming and unexpected laughs.</p>
+        </div>
+
+        <div class="memory">
+            <span>03 — THE FRIENDSHIP</span>
+            <p>Somehow, those random moments became meaningful.</p>
+        </div>
+
+        <div class="memory">
+            <span>04 — THE NEXT CHAPTER</span>
+            <p>More games, more laughter and more memories ahead.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUIZ -->
+<section>
+
+    <div class="tag">A LITTLE GAME</div>
+
+    <h2>Friendship Quiz 🎲</h2>
+
+    <div class="glass">
+
+        <p>Where did our little adventure begin?</p>
+
+        <div class="quiz-options">
+            <button onclick="answer(false)">Instagram</button>
+            <button onclick="answer(true)">Avakin Life 🎮</button>
+            <button onclick="answer(false)">A random coffee shop</button>
+            <button onclick="answer(false)">The moon 🌙</button>
+        </div>
+
+        <p id="quizResult" style="margin-top:20px;"></p>
+
+    </div>
+
+</section>
+
+<!-- WISH JAR -->
+<section>
+
+    <div class="tag">A LITTLE MAGIC</div>
+
+    <h2>A jar full of wishes 🌟</h2>
+
+    <div class="glass">
+
+        <div class="emoji">🏺</div>
+
+        <p>
+            There's a little wish waiting for you.
+            Tap the button and pick one.
+        </p>
+
+        <div id="wish">✨ Your next little wish awaits...</div>
+
+        <button class="btn" onclick="newWish()">
+            Pick a wish 🌠
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+<section>
+
+    <div class="tag">CHAPTER TWO — 2027</div>
+
+    <h1>Happy New Year! 🎆</h1>
+
+    <p class="subtitle">
+        May this year bring you peaceful
+        mornings, genuine smiles, new
+        adventures and countless reasons
+        to feel happy.
+        <br><br>
+        May you grow, heal, achieve your
+        dreams and discover beautiful
+        things along the way.
+        <br><br>
+        Here's to another year of friendship,
+        random conversations, silly moments
+        and unforgettable adventures.
+    </p>
+
+    <button class="btn" onclick="celebrate()">
+        Celebrate 2027! 🎆
+    </button>
+
+    <p style="margin-top:45px;">
+        Made with care, just for you. ❤️
+    </p>
+
+</section>
+
+<footer>
+    A little digital memory • New Year 2027
+</footer>
+
+<script>
+
+// STARS
+const stars = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.width=Math.random()*3+1+"px";
+    star.style.height=star.style.width;
+    star.style.animationDelay=Math.random()*3+"s";
+    stars.appendChild(star);
+}
+
+// NAVIGATION
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// LETTER
+function openLetter(){
+    document.getElementById("letterText")
+    .classList.toggle("hidden");
+}
+
+// QUIZ
+function answer(correct){
+    document.getElementById("quizResult").innerText =
+    correct
+    ? "Correct! 🎉 That's where our story started!"
+    : "Haha, nope! Try again. 😄";
+}
+
+// WISHES
+const wishes = [
+    "May you find peace even on difficult days. 🌷",
+    "May your efforts turn into beautiful achievements. ✨",
+    "May you laugh more than you worry. 💜",
+    "May you discover new places and adventures. 🌍",
+    "May this year be kinder and gentler to you. 🌙",
+    "May you always remember how capable you are. 🌟",
+    "May ordinary days bring extraordinary happiness. ☀️",
+    "May you find more reasons to be proud of yourself. ❤️"
+];
+
+function newWish(){
+    const wish = wishes[Math.floor(Math.random()*wishes.length)];
+    document.getElementById("wish").innerText=wish;
+}
+
+// FIREWORKS
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+
+function burst(x,y){
+    for(let i=0;i<65;i++){
+        let angle=Math.random()*Math.PI*2;
+        let speed=Math.random()*5+2;
+
+        particles.push({
+            x,y,
+            vx:Math.cos(angle)*speed,
+            vy:Math.sin(angle)*speed,
+            life:80,
+            color:`hsl(${Math.random()*360},100%,70%)`
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,index)=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+        p.vy+=0.04;
+        p.life--;
+
+        ctx.globalAlpha=Math.max(0,p.life/80);
+        ctx.fillStyle=p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life<=0) particles.splice(index,1);
+    });
+
+    ctx.globalAlpha=1;
+    requestAnimationFrame(animate);
+}
+animate();
+
+function celebrate(){
+    for(let i=0;i<6;i++){
+        setTimeout(()=>{
+            burst(
+                Math.random()*canvas.width,
+                Math.random()*canvas.height*.65
+            );
+        },i*350);
+    }
+}
+
+</script>
+
+</body>
+</html>
